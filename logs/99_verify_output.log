@@ -1,0 +1,42 @@
+ n  | result |                                            name                                             |                                detail                                
+----+--------+---------------------------------------------------------------------------------------------+----------------------------------------------------------------------
+  1 | PASS   | orders: live + quarantined = 159,384 loaded                                                 | 159174 + 210
+  2 | PASS   | order_items: live + quarantined = 336,559 loaded                                            | 334821 + 1738
+  3 | PASS   | inventory_log: loaded rows (live minus the 144 reconciliation rows) + quarantined = 282,352 | 282232 + 120
+  4 | PASS   | no orphan rows remain                                                                       | 
+  5 | PASS   | order status has exactly the 5 canonical values                                             | cancelled,completed,pending,refunded,shipped
+  6 | PASS   | no duplicate order lines remain                                                             | 
+  7 | PASS   | books balance: stock_quantity = sum(movements) for every product                            | 0 drifting
+  8 | PASS   | known: 14 products still below zero (listed for Nana, not hidden)                           | 14
+  9 | PASS   | only the two intentional NOT VALID constraints exist                                        | ck_products_stock_nonneg,ck_items_price_pos
+ 10 | PASS   | every category has a root path (no loops, no missing parents)                               | 
+ 11 | PASS   | rollup: direct counts add up to every product, roots add up to every categorised product    | 
+ 12 | PASS   | report: total_spent across customers = completed+shipped order value to 2026-08-31          | 380090162.62
+ 13 | PASS   | report: one row per person, covering all 40,420 customer rows                               | 39885
+ 14 | PASS   | report: last 12 months + earlier months never exceed the lifetime total                     | 
+ 15 | PASS   | running total ends at the report total (spot check: top 100)                                | 
+ 16 | PASS   | place_order: buys 2 of 3                                                                    | Order placed
+ 17 | PASS   | place_order: stock fell to 1                                                                | 1
+ 18 | PASS   | place_order: sale movement written and tied to the order                                    | 1
+ 19 | PASS   | place_order: asking for 2 when 1 is left -> refused, says out of stock                      | Out of stock: only 1 available
+ 20 | PASS   | place_order: quantity 0 refused                                                             | Invalid quantity: must be at least 1
+ 21 | PASS   | place_order: unknown product refused                                                        | Unknown product
+ 22 | PASS   | place_order: unknown customer refused                                                       | Unknown customer
+ 23 | PASS   | cancel_order: pending order cancelled, 2 units back (stock = 3)                             | Cancelled; 2 unit(s) returned to stock
+ 24 | PASS   | cancel_order: cannot be cancelled twice (stock not inflated)                                | Order not found or not pending: only pending orders can be cancelled
+ 25 | PASS   | direct UPDATE of stock is logged as a correction, not silent                                | 1
+ 26 | PASS   | record_stock_movement: correction without a real note is refused                            | a correction needs a note explaining why (at least 5 characters)
+ 27 | PASS   | record_stock_movement: restock works                                                        | 
+ 28 | PASS   | inventory_log rows cannot be edited                                                         | blocked
+ 29 | PASS   | stock below zero is refused by the database itself                                          | blocked
+ 30 | PASS   | app role cannot UPDATE products directly                                                    | 
+ 31 | PASS   | app role cannot DELETE from inventory_log                                                   | 
+ 32 | PASS   | app role can still sell through place_order                                                 | Order placed
+ 33 | PASS   | books still balance after all of the above                                                  | 
+(33 rows)
+
+ passed | failed 
+--------+--------
+     33 |      0
+(1 row)
+

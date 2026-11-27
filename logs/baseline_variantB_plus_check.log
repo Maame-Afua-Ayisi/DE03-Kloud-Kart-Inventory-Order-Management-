@@ -1,0 +1,76 @@
+# Variant B + CHECK (stock >= 0) — raw schema, tests 1 and 2
+race_test.py — Kloud Kart order placement under contention
+==================================================================
+  place_order found: place_order(p_customer_id bigint, p_product_id bigint, p_quantity integer)
+
+Test 1 — two buyers, one unit, 25 rounds
+        [  0] success=True order_id=2000912     4.8ms msg='ok' err=''
+        [  1] success=False order_id=None     7.0ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000914     4.8ms msg='ok' err=''
+        [  1] success=False order_id=None     7.1ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=False order_id=None     4.8ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000916     5.0ms msg='ok' err=''
+        [  0] success=False order_id=None     4.8ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000918     5.0ms msg='ok' err=''
+        [  0] success=True order_id=2000920     4.9ms msg='ok' err=''
+        [  1] success=False order_id=None     7.1ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000922     4.8ms msg='ok' err=''
+        [  1] success=False order_id=None     7.2ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000924     5.0ms msg='ok' err=''
+        [  1] success=False order_id=None     7.4ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000926     4.7ms msg='ok' err=''
+        [  1] success=False order_id=None     7.3ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=False order_id=None     7.4ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000929     5.6ms msg='ok' err=''
+        [  0] success=False order_id=None     6.0ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000931     5.1ms msg='ok' err=''
+        [  0] success=True order_id=2000932     4.9ms msg='ok' err=''
+        [  1] success=False order_id=None     7.2ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=False order_id=None     5.2ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000935     5.1ms msg='ok' err=''
+        [  0] success=True order_id=2000936     4.8ms msg='ok' err=''
+        [  1] success=False order_id=None     7.1ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=False order_id=None    11.3ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000938    10.2ms msg='ok' err=''
+        [  0] success=False order_id=None     8.0ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000940     5.3ms msg='ok' err=''
+        [  0] success=True order_id=2000942     4.9ms msg='ok' err=''
+        [  1] success=False order_id=None     7.5ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=False order_id=None     7.7ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000944     5.1ms msg='ok' err=''
+        [  0] success=True order_id=2000946     4.9ms msg='ok' err=''
+        [  1] success=False order_id=None     7.5ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000948     5.6ms msg='ok' err=''
+        [  1] success=False order_id=None     7.6ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000950     5.2ms msg='ok' err=''
+        [  1] success=False order_id=None     7.6ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000952     7.1ms msg='ok' err=''
+        [  1] success=False order_id=None     9.5ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000954     4.7ms msg='ok' err=''
+        [  1] success=False order_id=None     7.1ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000957     6.1ms msg='ok' err=''
+        [  1] success=False order_id=None     8.0ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=True order_id=2000958     7.3ms msg='ok' err=''
+        [  1] success=False order_id=None    10.1ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  0] success=False order_id=None     5.7ms msg='new row for relation "products" violates check constraint "tmp_nonneg"' err=''
+        [  1] success=True order_id=2000961     5.3ms msg='ok' err=''
+  FAIL  round 0: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  FAIL  round 1: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  FAIL  round 2: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  FAIL  round 3: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  FAIL  round 4: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  FAIL  25/25 rounds failed. A race that fails sometimes is the race Nana already has.
+
+Test 2 — flash sale: 400 buyers, 50 units
+        50 sold, 350 refused, 0 errored, wall clock 5.58s
+  FAIL  108 refusals did not say 'out of stock', e.g. 'new row for relation "products" violates check constraint "tmp_nonneg"'
+
+==================================================================
+FAILED — 7 problem(s):
+  - round 0: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  - round 1: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  - round 2: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  - round 3: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  - round 4: refusal message does not say 'out of stock': 'new row for relation "products" violates check constraint "tmp_nonneg"'
+  - 25/25 rounds failed. A race that fails sometimes is the race Nana already has.
+  - 108 refusals did not say 'out of stock', e.g. 'new row for relation "products" violates check constraint "tmp_nonneg"'

@@ -1,0 +1,28 @@
+BEGIN
+CREATE VIEW
+BEFORE marketing adds a 5th level:
+ naive_4_joins | recursive 
+---------------+-----------
+           182 |       182
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+AFTER adding Electronics > Phones > Phone Accessories > Cases > Leather Cases and one sold-out product:
+ naive_4_joins | recursive 
+---------------+-----------
+           182 |       183
+(1 row)
+
+                               path                               | depth | out_total 
+------------------------------------------------------------------+-------+-----------
+ Electronics > Phones > Phone Accessories > Cases                 |     4 |        11
+ Electronics > Phones > Phone Accessories > Cases > Leather Cases |     5 |         1
+(2 rows)
+
+A bad edit (put Electronics under Cases) is refused:
+SAVEPOINT
+psql:/tmp/depth_demo.sql:17: ERROR:  category 101 cannot sit under 106 (would create a loop)
+CONTEXT:  PL/pgSQL function trg_categories_no_cycle() line 9 at RAISE
+ROLLBACK
+ROLLBACK

@@ -1,0 +1,15 @@
+ step_no |                       step                       | rows_affected |               note                |            ran_at             
+---------+--------------------------------------------------+---------------+-----------------------------------+-------------------------------
+       1 | 1a quarantine order_items with no order          |           692 | F9                                | 2026-11-26 21:50:02.516852+00
+       2 | 1b quarantine lines of orders with no customer   |           471 | F9                                | 2026-11-26 21:50:02.516852+00
+       3 | 1b quarantine orders with no customer            |           210 | F9                                | 2026-11-26 21:50:02.516852+00
+       4 | 1c quarantine inventory_log with no product      |           120 | F9                                | 2026-11-26 21:50:02.516852+00
+       5 | 1d quarantine duplicate order lines              |           575 | F8                                | 2026-11-26 21:50:02.516852+00
+       6 | 2a normalise orders.status (15 spellings -> 5)   |        116252 | F5                                | 2026-11-26 21:50:02.516852+00
+       7 | 2b normalise customers.email (trim + lower)      |          3437 | F6                                | 2026-11-26 21:50:02.516852+00
+       8 | 2c normalise customers.city (trim + initcap)     |          8109 | F13                               | 2026-11-26 21:50:02.516852+00
+       9 | 3 repair category loop / missing parent          |             2 | F10: 9002->root, 9003->root       | 2026-11-26 21:50:02.516852+00
+      10 | 5 add reconciliation movements                   |           144 | F1; net units added to log: -2375 | 2026-11-26 21:50:02.516852+00
+      11 | 8 constraints, indexes, category guard installed |               | done                              | 2026-11-26 21:50:02.516852+00
+(11 rows)
+

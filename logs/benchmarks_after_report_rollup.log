@@ -1,0 +1,142 @@
+Timing is on.
+--- monday_report (all customers, as of 2026-08-31) x3
+ count 
+-------
+ 39885
+(1 row)
+
+Time: 430.022 ms
+ count 
+-------
+ 39885
+(1 row)
+
+Time: 422.675 ms
+ count 
+-------
+ 39885
+(1 row)
+
+Time: 494.533 ms
+--- monday_top100
+ count 
+-------
+   100
+(1 row)
+
+Time: 418.083 ms
+--- running total, whole table (every order of every customer)
+ count  |    max    
+--------+-----------
+ 124044 | 258975.35
+(1 row)
+
+Time: 266.446 ms
+--- running total, one customer
+ count 
+-------
+     4
+(1 row)
+
+Time: 64.352 ms
+--- low_stock_rollup() x3
+ count 
+-------
+    95
+(1 row)
+
+Time: 3.035 ms
+ count 
+-------
+    95
+(1 row)
+
+Time: 2.028 ms
+ count 
+-------
+    95
+(1 row)
+
+Time: 2.065 ms
+--- stock_health() x2
+ count 
+-------
+  4023
+(1 row)
+
+Time: 1.553 ms
+ count 
+-------
+  4023
+(1 row)
+
+Time: 0.752 ms
+--- v_stock_drift
+ count 
+-------
+     0
+(1 row)
+
+Time: 67.313 ms
+Timing is on.
+--- stock_health(), forcing every column to be computed
+       flag        | count | reorder_units | pending_units 
+-------------------+-------+---------------+---------------
+ OK                |  1854 |          7391 |         23724
+ SHORT_FOR_PENDING |  1435 |         49467 |         30463
+ OUT               |   577 |         15214 |          7796
+ LOW               |   143 |          4090 |          1053
+ OVERSOLD          |    14 |           312 |           188
+(5 rows)
+
+Time: 155.276 ms
+Timing is off.
+--- worst 8 by flag then days of cover
+ product_id | stock | units_per_day | days_of_cover | unreserved_pending | available | reorder_qty |   flag   
+------------+-------+---------------+---------------+--------------------+-----------+-------------+----------
+       6392 |    -1 |         0.679 |           0.0 |                 19 |       -20 |          21 | OVERSOLD
+       6295 |    -1 |         1.107 |           0.0 |                 13 |       -14 |          34 | OVERSOLD
+       6148 |    -1 |         0.750 |           0.0 |                 12 |       -13 |          23 | OVERSOLD
+       5322 |    -2 |         0.607 |           0.0 |                  8 |       -10 |          19 | OVERSOLD
+       5057 |    -4 |         0.964 |           0.0 |                 11 |       -15 |          29 | OVERSOLD
+       5391 |    -4 |         0.464 |           0.0 |                 15 |       -19 |          14 | OVERSOLD
+       5005 |    -4 |         0.750 |           0.0 |                 12 |       -16 |          23 | OVERSOLD
+       6399 |    -1 |         1.071 |           0.0 |                 19 |       -20 |          33 | OVERSOLD
+(8 rows)
+
+--- low_stock_rollup (top of tree, threshold 5)
+ category_id |                             path                             | depth | d  | od | ld |  t   | ot  | lt  
+-------------+--------------------------------------------------------------+-------+----+----+----+------+-----+-----
+             | (uncategorised)                                              |     0 | 37 |  6 |  6 |   37 |   6 |   6
+         182 | Baby and Toys                                                |     1 |  0 |  0 |  0 |  321 |  51 |  88
+         183 | Baby and Toys > Baby                                         |     2 |  0 |  0 |  0 |  186 |  30 |  51
+         187 | Baby and Toys > Toys                                         |     2 |  0 |  0 |  0 |  135 |  21 |  37
+        9003 | Clearance                                                    |     1 |  0 |  0 |  0 |    0 |   0 |   0
+         101 | Electronics                                                  |     1 |  0 |  0 |  0 | 1238 | 182 | 339
+         118 | Electronics > Audio                                          |     2 |  0 |  0 |  0 |  322 |  44 |  94
+         110 | Electronics > Computing                                      |     2 |  0 |  0 |  0 |  391 |  55 | 104
+         102 | Electronics > Phones                                         |     2 |  0 |  0 |  0 |  395 |  64 | 106
+         104 | Electronics > Phones > Feature Phones                        |     3 | 63 |  8 | 21 |   63 |   8 |  21
+         105 | Electronics > Phones > Phone Accessories                     |     3 |  0 |  0 |  0 |  265 |  44 |  70
+         106 | Electronics > Phones > Phone Accessories > Cases             |     4 | 71 | 10 | 24 |   71 |  10 |  24
+         107 | Electronics > Phones > Phone Accessories > Chargers          |     4 | 62 |  7 | 17 |   62 |   7 |  17
+         109 | Electronics > Phones > Phone Accessories > Power Banks       |     4 | 70 | 16 | 17 |   70 |  16 |  17
+         108 | Electronics > Phones > Phone Accessories > Screen Protectors |     4 | 62 | 11 | 12 |   62 |  11 |  12
+         103 | Electronics > Phones > Smartphones                           |     3 | 67 | 12 | 15 |   67 |  12 |  15
+         125 | Electronics > Television                                     |     2 |  0 |  0 |  0 |  130 |  19 |  35
+         141 | Fashion                                                      |     1 |  0 |  0 |  0 |  676 |  92 | 210
+         152 | Fashion > Children                                           |     2 |  0 |  0 |  0 |  136 |  21 |  42
+         147 | Fashion > Men                                                |     2 |  0 |  0 |  0 |  256 |  35 |  83
+         142 | Fashion > Women                                              |     2 |  0 |  0 |  0 |  284 |  36 |  85
+        9004 | Flash Sale Items                                             |     1 |  0 |  0 |  0 |    0 |   0 |   0
+(22 rows)
+
+--- depth distribution
+ depth | count 
+-------+-------
+     1 |     9
+     2 |    19
+     3 |    52
+     4 |    14
+(4 rows)
+
